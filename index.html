@@ -1,7 +1,17 @@
 <!doctype html><meta charset="utf-8"><title>v01d_repo</title>
 <body style="background:#0b0a12;color:#e8e4ff;font-family:monospace;padding:2em">
 <h1 style="color:#a970ff">v01d_repo</h1>
-<p>V01D OS pacman repository. Add to /etc/pacman.conf:</p>
+<p>V01D OS pacman repository. Every package and the database are signed.</p>
+<p>1. Import and trust the <a style="color:#22e3ff" href="v01d.gpg">signing key</a>,
+fingerprint <code>A47CDBC8ED1518D4155847ECB18DDBE596996694</code>. Check that <code>--finger</code> prints the same
+fingerprint before signing it:</p>
+<pre style="color:#22e3ff">curl -LO https://m4s4t0-v01d.github.io/v01d_repo/v01d.gpg
+sudo pacman-key --add v01d.gpg
+sudo pacman-key --finger A47CDBC8ED1518D4155847ECB18DDBE596996694
+sudo pacman-key --lsign-key A47CDBC8ED1518D4155847ECB18DDBE596996694</pre>
+<p>2. Install the keyring package, which keeps the key up to date:</p>
+<pre style="color:#22e3ff">sudo pacman -U https://m4s4t0-v01d.github.io/v01d_repo/v01d-keyring.pkg.tar.zst</pre>
+<p>3. Add to /etc/pacman.conf, then run <code>sudo pacman -Syu</code>:</p>
 <pre style="color:#22e3ff">[v01d_repo]
 Server = https://m4s4t0-v01d.github.io/$repo/$arch</pre>
 <p><a style="color:#22e3ff" href="x86_64/">x86_64/</a></p>
